@@ -1,0 +1,16 @@
+spring:
+  config:
+    import:
+      - "optional:file:./dummy-merchant/.env[.properties]"
+      - "optional:file:./.env[.properties]"
+  application:
+    name: dummy-merchant
+
+server:
+  port: 8085
+
+razorpay:
+  gateway-url: ${RAZORPAY_GATEWAY_URL:http://localhost:8080}
+  key-id: ${RAZORPAY_KEY_ID:}
+  key-secret: ${RAZORPAY_KEY_SECRET:}
+  checkout-url: ${RAZORPAY_CHECKOUT_URL:}
