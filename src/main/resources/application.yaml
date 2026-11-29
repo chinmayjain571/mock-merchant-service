@@ -8,9 +8,17 @@ spring:
 
 server:
   port: 8085
+  servlet:
+    session:
+      cookie:
+        name: MOCK_MERCHANT_SESSION
+        same-site: lax
 
 razorpay:
-  gateway-url: ${RAZORPAY_GATEWAY_URL:http://localhost:8080}
+  gateway-url: ${RAZORPAY_GATEWAY_URL:}
   key-id: ${RAZORPAY_KEY_ID:}
   key-secret: ${RAZORPAY_KEY_SECRET:}
   checkout-url: ${RAZORPAY_CHECKOUT_URL:}
+  webhook:
+    secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    signature-header: X-Razorpay-Signature
