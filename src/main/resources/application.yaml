@@ -1,7 +1,6 @@
 spring:
   config:
     import:
-      - "optional:file:./dummy-merchant/.env[.properties]"
       - "optional:file:./.env[.properties]"
   application:
     name: dummy-merchant
@@ -16,9 +15,9 @@ server:
 
 razorpay:
   gateway-url: ${RAZORPAY_GATEWAY_URL:}
+  checkout-url: ${RAZORPAY_CHECKOUT_URL:}
   key-id: ${RAZORPAY_KEY_ID:}
   key-secret: ${RAZORPAY_KEY_SECRET:}
-  checkout-url: ${RAZORPAY_CHECKOUT_URL:}
   webhook:
     secret: ${RAZORPAY_WEBHOOK_SECRET:}
     signature-header: X-Razorpay-Signature
